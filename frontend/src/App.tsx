@@ -5,6 +5,7 @@ import { GenerateRequest, GenerateResponse, TestCase } from './types'
 function App() {
   const [formData, setFormData] = useState<GenerateRequest>({
     storyTitle: '',
+    summary: '',
     acceptanceCriteria: '',
     description: '',
     additionalInfo: ''
@@ -31,6 +32,7 @@ function App() {
       const story = await fetchStoryById(storyId)
       setFormData({
         storyTitle: story.storyTitle,
+        summary: '',
         description: story.description,
         acceptanceCriteria: story.acceptanceCriteria,
         additionalInfo: story.additionalInfo
@@ -625,6 +627,23 @@ function App() {
                 onChange={(e) => handleInputChange('storyTitle', e.target.value)}
                 placeholder="Enter the user story title..."
                 required
+                spellCheck={false}
+                data-gramm="false"
+                data-gramm_editor="false"
+                data-enable-grammarly="false"
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="summary" className="form-label">
+                Summary
+              </label>
+              <textarea
+                id="summary"
+                className="form-textarea"
+                value={formData.summary}
+                onChange={(e) => handleInputChange('summary', e.target.value)}
+                placeholder="Short summary of the story (optional)..."
                 spellCheck={false}
                 data-gramm="false"
                 data-gramm_editor="false"

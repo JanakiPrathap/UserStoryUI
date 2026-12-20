@@ -1,5 +1,6 @@
 export interface GenerateRequest {
   storyTitle: string
+  summary?: string
   acceptanceCriteria: string
   description?: string
   additionalInfo?: string
