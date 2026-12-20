@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 export const GenerateRequestSchema = z.object({
   storyTitle: z.string().min(1, 'Story title is required'),
+  summary: z.string().optional(),
   acceptanceCriteria: z.string().min(1, 'Acceptance criteria is required'),
   description: z.string().optional(),
   additionalInfo: z.string().optional()
